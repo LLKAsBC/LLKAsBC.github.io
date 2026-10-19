@@ -5,3 +5,5 @@ Thumbs.db
 .venv/
 __pycache__/
 scripts/*.log
+/serve.sh
+/publish.sh

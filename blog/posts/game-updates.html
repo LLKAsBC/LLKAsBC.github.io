@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="如何维护 LLKABC 的二游更新表。">
-  <title>二游更新表怎么维护 · LLKABC</title>
+  <meta name="description" content="如何维护 LLKAsBC 的二游更新表。">
+  <title>二游更新表怎么维护 · LLKAsBC</title>
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
-    <a class="site-mark" href="../../">LLKABC<span>.</span></a>
+    <a class="site-mark" href="../../">LLKAsBC<span>.</span></a>
     <nav class="site-nav" aria-label="主导航">
       <a href="../../games/">游戏</a>
       <a href="../../blog/">博客</a>
@@ -60,16 +60,16 @@
       <h2>更新节奏</h2>
       <ol>
         <li>修改对应游戏的 <code>game.json</code>，并把图片放进该游戏的 <code>images/</code>。</li>
-        <li>运行 <code>./scripts/serve.sh</code> 在本地检查。</li>
-        <li>运行 <code>./scripts/publish-if-changed.sh</code> 提交并推送。</li>
+        <li>运行 <code>./serve.sh</code> 在本地检查。</li>
+        <li>运行 <code>./publish.sh</code> 提交并推送。</li>
       </ol>
 
-      <p>启用 systemd 定时器后，脚本会定期检查仓库是否有改动；只有存在改动时才提交和推送，不会每分钟制造空提交。</p>
+      <p><code>publish.sh</code> 会先检查 JSON 格式，再提交本地改动、拉取远程更新并推送。也可以在命令后附加提交说明，例如 <code>./publish.sh "更新游戏卡池"</code>。</p>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>© <span data-year>2026</span> LLKABC</p>
+    <p>© <span data-year>2026</span> LLKAsBC</p>
     <p><a href="../">返回文章列表</a></p>
   </footer>
   <script src="../../assets/site.js" defer></script>

@@ -42,6 +42,15 @@
     {
       "tag": "limited",
       "phase": "upper",
+      "poolType": "weapon",
+      "follow": "upper001",
+      "name": "上半武器池",
+      "image": "images/upper101.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
       "poolType": "character",
       "id": "upper002",
       "name": "上半限定角色池 2",
@@ -49,15 +58,6 @@
       "visible": 1,
       "start": "",
       "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "upper",
-      "poolType": "weapon",
-      "follow": "upper001",
-      "name": "上半武器池",
-      "image": "images/upper101.png",
-      "visible": 1
     },
     {
       "tag": "limited",
@@ -73,6 +73,15 @@
     {
       "tag": "limited",
       "phase": "lower",
+      "poolType": "weapon",
+      "follow": "lower001",
+      "name": "「单手剑·苍耀」",
+      "image": "images/苍耀.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
       "poolType": "character",
       "id": "lower002",
       "name": "「明绚千韵·爱可菲(冰)」",
@@ -80,15 +89,6 @@
       "visible": 1,
       "start": "",
       "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "lower",
-      "poolType": "weapon",
-      "follow": "lower001",
-      "name": "「单手剑·苍耀」",
-      "image": "images/苍耀.png",
-      "visible": 1
     },
     {
       "tag": "limited",

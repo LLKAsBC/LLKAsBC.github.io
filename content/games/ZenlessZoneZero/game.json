@@ -42,6 +42,15 @@
     {
       "tag": "limited",
       "phase": "upper",
+      "poolType": "wengine",
+      "follow": "upper001",
+      "name": "上半武器1",
+      "image": "images/upper101.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
       "poolType": "character",
       "id": "upper002",
       "name": "上半角色2",
@@ -49,15 +58,6 @@
       "visible": 1,
       "start": "",
       "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "upper",
-      "poolType": "wengine",
-      "follow": "upper001",
-      "name": "上半武器1",
-      "image": "images/upper101.png",
-      "visible": 1
     },
     {
       "tag": "limited",
@@ -82,6 +82,15 @@
     {
       "tag": "limited",
       "phase": "lower",
+      "poolType": "wengine",
+      "follow": "lower001",
+      "name": "「绯月银棺（击破）」",
+      "image": "images/绯月银棺.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
       "poolType": "character",
       "id": "lower002",
       "name": "「普罗米娅（异常·冰）」",
@@ -89,15 +98,6 @@
       "visible": 1,
       "start": "",
       "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "lower",
-      "poolType": "wengine",
-      "follow": "lower001",
-      "name": "「绯月银棺（击破）」",
-      "image": "images/绯月银棺.png",
-      "visible": 1
     },
     {
       "tag": "limited",

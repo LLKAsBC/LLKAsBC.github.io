@@ -5,5 +5,5 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/LLKABC.github.io
-ExecStart=/usr/bin/bash %h/LLKABC.github.io/scripts/publish-if-changed.sh
+WorkingDirectory=%h/LLKAsBC.github.io
+ExecStart=/usr/bin/bash %h/LLKAsBC.github.io/publish.sh

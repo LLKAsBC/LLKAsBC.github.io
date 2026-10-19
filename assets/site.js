@@ -40,6 +40,7 @@
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
+      timeZone: "Asia/Shanghai",
     }).format(date).replaceAll("/", ".");
   };
 
@@ -76,19 +77,6 @@
   const formatBannerPeriod = (banner) => {
     if (banner.tag === "permanent" && !banner.start && !banner.end) return "长期开放";
     return `${formatDateTime(banner.start)} — ${formatDateTime(banner.end)}`;
-  };
-
-  const hasVisitDuration = (game, banner) => {
-    if (game.scheduleMode !== "endfield" || !WEAPON_TYPES.has(banner.poolType)) return false;
-    const visits = Number(banner.durationVisits);
-    return Number.isInteger(visits) && visits > 0;
-  };
-
-  const formatBannerPeriodForGame = (game, banner) => {
-    if (hasVisitDuration(game, banner)) {
-      return `预计持续 ${Number(banner.durationVisits)} 个寻访`;
-    }
-    return formatBannerPeriod(banner);
   };
 
   const getEventState = (event) => {
@@ -196,7 +184,6 @@
     if (banner.visible !== 1) return false;
     if (banner.tag === "permanent") return true;
     if (WEAPON_TYPES.has(banner.poolType)) {
-      if (game.scheduleMode === "endfield" && hasVisitDuration(game, banner)) return true;
       const followed = banner.follow ? byId.get(banner.follow) : null;
       if (followed && followed.poolType === "character") {
         return isBannerOpen(game, followed, byId);
@@ -216,7 +203,6 @@
     const byId = new Map(resolved.filter((banner) => banner.id).map((banner) => [banner.id, banner]));
     return resolved.map((banner) => {
       if (!WEAPON_TYPES.has(banner.poolType) || !banner.follow) return banner;
-      if (game.scheduleMode === "endfield" && hasVisitDuration(game, banner)) return banner;
       const followed = byId.get(banner.follow);
       return followed
         ? { ...banner, start: followed.start, end: followed.end, _followed: true }
@@ -260,27 +246,21 @@
     return name;
   };
 
-  const groupBanners = (banners, game) => {
+  const groupBanners = (banners) => {
     const groups = new Map();
     banners.forEach((banner) => {
       const state = getEventState(banner);
       const key = banner.tag === "permanent"
         ? "permanent"
-        : hasVisitDuration(game, banner)
-          ? `weapon-visits-${Number(banner.durationVisits)}`
-          : (banner.end || banner.name || "unknown");
+        : (banner.end || banner.name || "unknown");
       if (!groups.has(key)) groups.set(key, { items: [], state });
       groups.get(key).items.push(banner);
     });
     return [...groups.values()];
   };
 
-  const formatGroupCountdown = (group, game) => {
+  const formatGroupCountdown = (group) => {
     if (group.items.every((item) => item.tag === "permanent")) return "长期开放";
-    if (group.items.every((item) => hasVisitDuration(game, item))) {
-      const visits = new Set(group.items.map((item) => Number(item.durationVisits)));
-      if (visits.size === 1) return `预计持续 ${[...visits][0]} 个寻访`;
-    }
     if (group.state.label === "进行中") return `剩余 ${formatRemaining(group.state.minutes)}`;
     return group.state.label;
   };
@@ -301,7 +281,7 @@
 
   const formatVersionPeriod = (period) => {
     if (!period.start || !period.end) return "待填";
-    return `${formatDateTime(period.start)} — ${formatDateTime(period.end)}`;
+    return `${formatDate(period.start)} — ${formatDate(period.end)}`;
   };
 
   const getExpectedImageName = (path = "") => path.split("/").pop() || "";
@@ -361,8 +341,7 @@
 
         <h3>卡池信息</h3>
         ${banners.length ? `<div class="banner-list">${banners.map((item) => {
-          const isVisitWeapon = hasVisitDuration(game, item);
-          const state = isVisitWeapon ? { label: "预计持续" } : getEventState(item);
+          const state = getEventState(item);
           const poolType = item.poolType === "character"
             ? "角色"
             : item.poolType === "lightcone"
@@ -392,8 +371,8 @@
               <div class="banner-copy">
                 <p class="banner-kind">${escapeHTML(`${getBannerLabel(item)}${poolType ? ` · ${poolType}` : ""}`)}</p>
                 <h4>${escapeHTML(formatBannerName(game, item) || "未命名卡池")}</h4>
-                <p class="banner-dates">${formatBannerPeriodForGame(game, item)}</p>
-                ${isVisitWeapon ? "" : `<span class="status-pill" data-status="${escapeHTML(state.label)}">${escapeHTML(state.label)}</span>`}
+                <p class="banner-dates">${formatBannerPeriod(item)}</p>
+                <span class="status-pill" data-status="${escapeHTML(state.label)}">${escapeHTML(state.label)}</span>
               </div>
             </article>
           `;
@@ -452,21 +431,20 @@
               fit: game.cardImageFit || "cover",
             })
           : `<div class="image-placeholder game-cover-placeholder"><span>${escapeHTML(game.shortName || "封面")}</span></div>`;
-        const currentBannerGroups = groupBanners(timedBanners, game).map((group) => {
+        const currentBannerGroups = groupBanners(timedBanners).map((group) => {
           const names = group.items
             .filter((item) => item.tag !== "permanent" || showBannerText(item))
             .map((item) => formatBannerName(game, item))
             .filter(Boolean);
           if (!names) return "";
           const isPermanent = group.items.every((item) => item.tag === "permanent");
-          const isWeaponDurationGroup = group.items.every((item) => hasVisitDuration(game, item));
           const percent = isPermanent ? 100 : group.state.percent;
           return `
             <section class="current-banner-group">
               <p class="current-banner-names">${names.map((name) => `<span>${escapeHTML(name)}</span>`).join("")}</p>
               <div class="current-banner-timer">
-                ${isWeaponDurationGroup ? "" : `<div class="progress" aria-hidden="true"><span style="width:${percent}%"></span></div>`}
-                <span>${escapeHTML(formatGroupCountdown(group, game))}</span>
+                <div class="progress" aria-hidden="true"><span style="width:${percent}%"></span></div>
+                <span>${escapeHTML(formatGroupCountdown(group))}</span>
               </div>
             </section>
           `;

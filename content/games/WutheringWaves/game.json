@@ -11,20 +11,20 @@
   "autoBrackets": false,
   "scheduleMode": "standard",
   "versionStart": "2026-09-30",
-  "versionDays": 42,
+  "versionDays": 43,
   "autoRule": {
-    "durationDays": 21,
+    "durationDays": 22,
     "upper": {
       "startTime": "06:00",
-      "endTime": "11:59"
+      "endTime": "09:59"
     },
     "lower": {
-      "startTime": "12:00",
-      "endTime": "12:00"
+      "startTime": "10:00",
+      "endTime": "10:00"
     },
     "full": {
       "startTime": "06:00",
-      "endTime": "12:00"
+      "endTime": "10:00"
     }
   },
   "banners": [
@@ -34,7 +34,7 @@
       "poolType": "character",
       "id": "upper001",
       "name": "心",
-      "image": "images/upper001.png",
+      "image": "images/心.png",
       "visible": 1,
       "start": "YYYY-MM-DDTHH:mm:ss+08:00",
       "end": "YYYY-MM-DDTHH:mm:ss+08:00"
@@ -42,33 +42,22 @@
     {
       "tag": "limited",
       "phase": "upper",
-      "poolType": "character",
-      "id": "upper002",
-      "name": "千咲",
-      "image": "images/upper002.png",
-      "visible": 1,
-      "start": "",
-      "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "upper",
-      "poolType": "character",
-      "id": "upper003",
-      "name": "尤诺",
-      "image": "images/upper003.png",
-      "visible": 1,
-      "start": "",
-      "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "upper",
       "poolType": "weapon",
       "follow": "upper001",
       "name": "玉阙玄华",
-      "image": "images/upper101.png",
+      "image": "images/玉阙玄华.png",
       "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper002",
+      "name": "千咲",
+      "image": "images/千咲.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
     },
     {
       "tag": "limited",
@@ -76,8 +65,19 @@
       "poolType": "weapon",
       "follow": "upper002",
       "name": "昙切",
-      "image": "images/upper102.png",
+      "image": "images/昙切.png",
       "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper003",
+      "name": "尤诺",
+      "image": "images/尤诺.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
     },
     {
       "tag": "limited",
@@ -85,7 +85,7 @@
       "poolType": "weapon",
       "follow": "upper003",
       "name": "万物持存的注释",
-      "image": "images/upper103.png",
+      "image": "images/万物持存的注释.png",
       "visible": 1
     },
     {
@@ -93,30 +93,8 @@
       "phase": "lower",
       "poolType": "character",
       "id": "lower001",
-      "name": "下半角色 1",
-      "image": "images/lower001.png",
-      "visible": 1,
-      "start": "",
-      "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "lower",
-      "poolType": "character",
-      "id": "lower002",
-      "name": "下半角色 2",
-      "image": "images/lower002.png",
-      "visible": 1,
-      "start": "",
-      "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "lower",
-      "poolType": "character",
-      "id": "lower003",
-      "name": "下半角色 3",
-      "image": "images/lower003.png",
+      "name": "锁暝",
+      "image": "images/锁暝.png",
       "visible": 1,
       "start": "",
       "end": ""
@@ -126,26 +104,48 @@
       "phase": "lower",
       "poolType": "weapon",
       "follow": "lower001",
-      "name": "下半武器 1",
-      "image": "images/lower101.png",
+      "name": "锁暝专武",
+      "image": "images/锁暝专武.png",
       "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower002",
+      "name": "琳奈",
+      "image": "images/琳奈.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
     },
     {
       "tag": "limited",
       "phase": "lower",
       "poolType": "weapon",
       "follow": "lower002",
-      "name": "下半武器 2",
-      "image": "images/lower102.png",
+      "name": "溢彩荧辉",
+      "image": "images/溢彩荧辉.png",
       "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower003",
+      "name": "洛瑟菈",
+      "image": "images/洛瑟菈.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
     },
     {
       "tag": "limited",
       "phase": "lower",
       "poolType": "weapon",
       "follow": "lower003",
-      "name": "下半武器 3",
-      "image": "images/lower103.png",
+      "name": "存帧",
+      "image": "images/存帧.png",
       "visible": 1
     }
   ],

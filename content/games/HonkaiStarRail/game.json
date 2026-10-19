@@ -13,14 +13,14 @@
   "versionStart": "2026-09-28",
   "versionDays": 45,
   "autoRule": {
-    "durationDays": 21,
+    "durationDays": 23,
     "upper": {
       "startTime": "06:00",
       "endTime": "11:59"
     },
     "lower": {
       "startTime": "12:00",
-      "endTime": "03:59"
+      "endTime": "06:00"
     },
     "full": {
       "startTime": "06:00",
@@ -41,6 +41,15 @@
     },
     {
       "tag": "limited",
+      "phase": "full",
+      "poolType": "lightcone",
+      "follow": "full001",
+      "name": "「献给明日的色彩（欢愉）」",
+      "image": "images/献给明日的色彩.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
       "phase": "upper",
       "poolType": "character",
       "id": "upper001",
@@ -49,15 +58,6 @@
       "visible": 1,
       "start": "",
       "end": ""
-    },
-    {
-      "tag": "limited",
-      "phase": "full",
-      "poolType": "lightcone",
-      "follow": "full001",
-      "name": "「献给明日的色彩（欢愉）」",
-      "image": "images/献给明日的色彩.png",
-      "visible": 1
     },
     {
       "tag": "limited",
@@ -73,8 +73,8 @@
       "phase": "lower",
       "poolType": "character",
       "id": "lower001",
-      "name": "「下半角色（待填）」",
-      "image": "images/.png",
+      "name": "「千冶•刃（虚无•火）」",
+      "image": "images/千冶•刃.png",
       "visible": 1,
       "start": "",
       "end": ""
@@ -84,8 +84,8 @@
       "phase": "lower",
       "poolType": "lightcone",
       "follow": "lower001",
-      "name": "「下半光锥（待填）」",
-      "image": "images/.png",
+      "name": "「灼尽炼狱的新骸（虚无）」",
+      "image": "images/灼尽炼狱的新骸.png",
       "visible": 1
     },
     {
@@ -101,6 +101,14 @@
     },
     {
       "tag": "permanent",
+      "poolType": "lightcone",
+      "name": "「星火悄然闪耀（智识）」",
+      "image": "images/星火悄然闪耀.png",
+      "showText": true,
+      "visible": 1
+    },
+    {
+      "tag": "permanent",
       "poolType": "character",
       "id": "permanent002",
       "name": "「吉尔伽美什（毁灭•雷）」",
@@ -109,6 +117,14 @@
       "visible": 1,
       "start": "",
       "end": ""
+    },
+    {
+      "tag": "permanent",
+      "poolType": "lightcone",
+      "name": "「所见即我（毁灭）」",
+      "image": "images/所见即我.png",
+      "showText": true,
+      "visible": 1
     },
     {
       "tag": "permanent",
@@ -123,6 +139,14 @@
     },
     {
       "tag": "permanent",
+      "poolType": "lightcone",
+      "name": "「没有回报的加冕（毁灭）」",
+      "image": "images/没有回报的加冕.png",
+      "showText": true,
+      "visible": 1
+    },
+    {
+      "tag": "permanent",
       "poolType": "character",
       "id": "permanent004",
       "name": "「Archer（巡猎•量子）」",
@@ -131,30 +155,6 @@
       "visible": 1,
       "start": "",
       "end": ""
-    },
-    {
-      "tag": "permanent",
-      "poolType": "lightcone",
-      "name": "「星火悄然闪耀（智识）」",
-      "image": "images/星火悄然闪耀.png",
-      "showText": true,
-      "visible": 1
-    },
-    {
-      "tag": "permanent",
-      "poolType": "lightcone",
-      "name": "「所见即我（毁灭）」",
-      "image": "images/所见即我.png",
-      "showText": true,
-      "visible": 1
-    },
-    {
-      "tag": "permanent",
-      "poolType": "lightcone",
-      "name": "「没有回报的加冕（毁灭）」",
-      "image": "images/没有回报的加冕.png",
-      "showText": true,
-      "visible": 1
     },
     {
       "tag": "permanent",
