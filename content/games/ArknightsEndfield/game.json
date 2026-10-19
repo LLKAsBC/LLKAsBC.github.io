@@ -1,0 +1,99 @@
+{
+  "id": "EF",
+  "name": "明日方舟：终末地",
+  "shortName": "ArknightsEndfield",
+  "accent": "#9a7a3d",
+  "version": "1.6",
+  "summary": null,
+  "cardImage": "images/cover.png",
+  "cardImageFit": "cover",
+  "AUTO": true,
+  "autoBrackets": false,
+  "scheduleMode": "endfield",
+  "versionStart": "2026-10-15",
+  "versionDays": 42,
+  "autoRule": {
+    "durationDays": 21,
+    "upper": {
+      "startTime": "12:00",
+      "endTime": "18:59"
+    },
+    "lower": {
+      "startTime": "19:00",
+      "endTime": "16:00"
+    },
+    "full": {
+      "startTime": "12:00",
+      "endTime": "16:00"
+    }
+  },
+  "banners": [
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper001",
+      "name": "祀",
+      "image": "images/upper001.png",
+      "visible": 1,
+      "start": "YYYY-MM-DDTHH:mm:ss+08:00",
+      "end": "YYYY-MM-DDTHH:mm:ss+08:00"
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower001",
+      "name": "明河",
+      "image": "images/lower001.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "weapon",
+      "follow": "upper001",
+      "name": "玉中身",
+      "image": "images/upper101.png",
+      "durationVisits": 3,
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "weapon",
+      "follow": "lower001",
+      "name": "唤月",
+      "image": "images/lower101.png",
+      "durationVisits": 3,
+      "visible": 0
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "weapon",
+      "follow": "upper001",
+      "name": "寒夜幽影",
+      "image": "images/upper102.png",
+      "durationVisits": 2,
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "weapon",
+      "follow": "upper001",
+      "name": "曜夜的首演",
+      "image": "images/upper103.png",
+      "durationVisits": 1,
+      "visible": 1
+    }
+  ],
+  "_notes": [
+    "上半和下半卡池同时保留，页面按分钟判断当前是否开放。",
+    "终末地使用 scheduleMode: endfield；角色池按日期倒计时，武器池用 durationVisits 显示预计持续 N 个寻访。"
+  ],
+  "links": []
+}

@@ -1,0 +1,10 @@
+{
+  "games": [
+    "GenshinImpact/game.json",
+    "HonkaiStarRail/game.json",
+    "ZenlessZoneZero/game.json",
+    "WutheringWaves/game.json",
+    "ArknightsEndfield/game.json",
+    "SilverPalace/game.json"
+  ]
+}

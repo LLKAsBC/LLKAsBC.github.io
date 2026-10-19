@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically publish LLKABC GitHub Pages changes
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=15min
+Persistent=true
+Unit=llkabc-pages-publish.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,55 @@
+{
+  "id": "SP",
+  "name": "白银之城",
+  "shortName": "SilverPalace",
+  "accent": "#3f8f76",
+  "version": "未公测",
+  "summary": null,
+  "cardImage": "images/cover.png",
+  "cardImageFit": "cover",
+  "AUTO": true,
+  "autoBrackets": false,
+  "scheduleMode": "standard",
+  "versionStart": "2026-01-01",
+  "versionDays": 42,
+  "autoRule": {
+    "durationDays": 21,
+    "upper": {
+      "startTime": "6:00",
+      "endTime": "11:59"
+    },
+    "lower": {
+      "startTime": "12:00",
+      "endTime": "6:00"
+    },
+    "full": {
+      "startTime": "6:00",
+      "endTime": "6:00"
+    }
+  },
+  "banners": [
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "name": "上半卡池",
+      "image": "images/upper001.png",
+      "start": "YYYY-MM-DDTHH:mm:ss+08:00",
+      "end": "YYYY-MM-DDTHH:mm:ss+08:00",
+      "visible": 0
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "name": "下半卡池",
+      "image": "images/lower001.png",
+      "start": "",
+      "end": "",
+      "visible": 0
+    }
+  ],
+  "_notes": [
+    "上半和下半卡池同时保留在 JSON 中；未到开放时间的卡池不会显示。",
+    "整个版本持续的卡池使用 phase: full。"
+  ],
+  "links": []
+}

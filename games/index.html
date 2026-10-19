@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LLKABC 的二游更新表。">
+  <title>游戏 · LLKABC</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="site-mark" href="../">LLKABC<span>.</span></a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./">游戏</a>
+      <a href="../blog/">博客</a>
+      <a href="../projects/">项目</a>
+    </nav>
+  </header>
+
+  <main class="page-shell" id="main">
+    <div class="page-head">
+      <div>
+        <p class="kicker">GAMES / ALL TITLES</p>
+        <h1>二游更新表</h1>
+      </div>
+      <p>卡片显示当前版本、版本时长、当前卡池和分组倒计时，点开可以查看完整记录。</p>
+    </div>
+    <div class="game-grid" id="game-grid" aria-live="polite">
+      <p class="loading">正在读取游戏资料…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> LLKABC</p>
+    <p><a href="../">回到首页</a></p>
+  </footer>
+
+  <dialog class="game-dialog" id="game-dialog">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="关闭">×</button>
+    </form>
+    <div id="game-dialog-body"></div>
+  </dialog>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

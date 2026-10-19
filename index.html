@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LLKABC 的个人主页、游戏更新、博客与项目入口。">
+  <meta property="og:title" content="LLKABC · 个人主页">
+  <meta property="og:description" content="记录代码、游戏，以及正在做的奇怪小东西。">
+  <meta property="og:type" content="website">
+  <title>LLKABC · 个人主页</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body data-root="./">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="site-mark" href="./" aria-label="LLKABC 首页">LLKABC<span>.</span></a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./games/">游戏</a>
+      <a href="./blog/">博客</a>
+      <a href="./projects/">项目</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-home">
+      <div class="hero-copy">
+        <p class="kicker">PERSONAL INDEX / <span data-year>2026</span></p>
+        <h1>把代码、游戏<br>和正在发生的事放在一处。</h1>
+        <p class="lede">这里是 LLKABC 的个人主页。记录正在玩的游戏、开发过程，以及一些做完之后值得留下的小项目。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="./games/">游戏</a>
+          <a class="button" href="./blog/">博客</a>
+          <a class="button" href="./projects/">项目</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quick-start" id="quick-start">
+      <div class="section-head">
+        <div>
+          <p class="section-index">QUICK START</p>
+          <h2>快速开始</h2>
+        </div>
+        <p class="section-note">点击游戏图标，直接打开当前卡池详情。</p>
+      </div>
+      <div class="quick-game-grid" id="quick-game-grid" aria-live="polite">
+        <p class="loading">正在读取游戏图标…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> LLKABC</p>
+    <p>纯静态站点，托管于 GitHub Pages</p>
+  </footer>
+
+  <dialog class="game-dialog" id="game-dialog">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="关闭">×</button>
+    </form>
+    <div id="game-dialog-body"></div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">快速开始需要 JavaScript 才能读取游戏图标。</p>
+  </noscript>
+  <script src="./assets/site.js" defer></script>
+</body>
+</html>

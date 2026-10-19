@@ -1,0 +1,18 @@
+{
+  "posts": [
+    {
+      "title": "站点开张：先把入口做出来",
+      "date": "2026-10-18",
+      "summary": "个人主页、二游更新表和小游戏入口的第一版结构。",
+      "url": "blog/posts/hello.html",
+      "tags": ["站点", "随笔"]
+    },
+    {
+      "title": "二游更新表怎么维护",
+      "date": "2026-10-18",
+      "summary": "每个游戏一个 JSON 文件，改完推送即可更新首页卡片。",
+      "url": "blog/posts/game-updates.html",
+      "tags": ["指南", "二游"]
+    }
+  ]
+}

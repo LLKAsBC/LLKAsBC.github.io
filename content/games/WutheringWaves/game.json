@@ -1,0 +1,156 @@
+{
+  "id": "WuWa",
+  "name": "鸣潮",
+  "shortName": "WutheringWaves",
+  "accent": "#4e7ea6",
+  "version": "3.7",
+  "summary": null,
+  "cardImage": "images/cover.png",
+  "cardImageFit": "cover",
+  "AUTO": true,
+  "autoBrackets": false,
+  "scheduleMode": "standard",
+  "versionStart": "2026-09-30",
+  "versionDays": 42,
+  "autoRule": {
+    "durationDays": 21,
+    "upper": {
+      "startTime": "06:00",
+      "endTime": "11:59"
+    },
+    "lower": {
+      "startTime": "12:00",
+      "endTime": "12:00"
+    },
+    "full": {
+      "startTime": "06:00",
+      "endTime": "12:00"
+    }
+  },
+  "banners": [
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper001",
+      "name": "心",
+      "image": "images/upper001.png",
+      "visible": 1,
+      "start": "YYYY-MM-DDTHH:mm:ss+08:00",
+      "end": "YYYY-MM-DDTHH:mm:ss+08:00"
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper002",
+      "name": "千咲",
+      "image": "images/upper002.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper003",
+      "name": "尤诺",
+      "image": "images/upper003.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "weapon",
+      "follow": "upper001",
+      "name": "玉阙玄华",
+      "image": "images/upper101.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "weapon",
+      "follow": "upper002",
+      "name": "昙切",
+      "image": "images/upper102.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "weapon",
+      "follow": "upper003",
+      "name": "万物持存的注释",
+      "image": "images/upper103.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower001",
+      "name": "下半角色 1",
+      "image": "images/lower001.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower002",
+      "name": "下半角色 2",
+      "image": "images/lower002.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower003",
+      "name": "下半角色 3",
+      "image": "images/lower003.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "weapon",
+      "follow": "lower001",
+      "name": "下半武器 1",
+      "image": "images/lower101.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "weapon",
+      "follow": "lower002",
+      "name": "下半武器 2",
+      "image": "images/lower102.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "weapon",
+      "follow": "lower003",
+      "name": "下半武器 3",
+      "image": "images/lower103.png",
+      "visible": 1
+    }
+  ],
+  "_notes": [
+    "不同游戏的 autoRule 可以分别调整上半、下半和 FULL 的日期与分钟。"
+  ],
+  "links": []
+}

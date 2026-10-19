@@ -1,0 +1,117 @@
+{
+  "id": "ZZZ",
+  "name": "绝区零",
+  "shortName": "ZenlessZoneZero",
+  "accent": "#b85d63",
+  "version": "3.2",
+  "summary": null,
+  "cardImage": "images/cover.png",
+  "cardImageFit": "cover",
+  "AUTO": true,
+  "autoBrackets": true,
+  "scheduleMode": "standard",
+  "versionStart": "2026-09-09",
+  "versionDays": 42,
+  "autoRule": {
+    "durationDays": 21,
+    "upper": {
+      "startTime": "06:00",
+      "endTime": "11:59"
+    },
+    "lower": {
+      "startTime": "12:00",
+      "endTime": "15:00"
+    },
+    "full": {
+      "startTime": "06:00",
+      "endTime": "15:00"
+    }
+  },
+  "banners": [
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper001",
+      "name": "上半角色1",
+      "image": "images/upper001.png",
+      "visible": 1,
+      "start": "YYYY-MM-DDTHH:mm:ss+08:00",
+      "end": "YYYY-MM-DDTHH:mm:ss+08:00"
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "character",
+      "id": "upper002",
+      "name": "上半角色2",
+      "image": "images/upper002.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "wengine",
+      "follow": "upper001",
+      "name": "上半武器1",
+      "image": "images/upper101.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "upper",
+      "poolType": "wengine",
+      "follow": "upper002",
+      "name": "上半武器2",
+      "image": "images/upper102.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower001",
+      "name": "「洛克茜（击破·风）」",
+      "image": "images/洛克茜.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "character",
+      "id": "lower002",
+      "name": "「普罗米娅（异常·冰）」",
+      "image": "images/普罗米娅.png",
+      "visible": 1,
+      "start": "",
+      "end": ""
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "wengine",
+      "follow": "lower001",
+      "name": "「绯月银棺（击破）」",
+      "image": "images/绯月银棺.png",
+      "visible": 1
+    },
+    {
+      "tag": "limited",
+      "phase": "lower",
+      "poolType": "wengine",
+      "follow": "lower002",
+      "name": "「朔月裁霜（异常）」",
+      "image": "images/朔月裁霜.png",
+      "visible": 1
+    }
+  ],
+  "_notes": [
+    "永久卡池使用 tag: permanent，并可以省略 start/end。",
+    "未开放的卡池只保留在 JSON 中，不会出现在页面上。"
+  ],
+  "links": []
+}
