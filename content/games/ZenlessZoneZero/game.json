@@ -3,14 +3,14 @@
   "name": "绝区零",
   "shortName": "ZenlessZoneZero",
   "accent": "#b85d63",
-  "version": "3.2",
+  "version": "3.3",
   "summary": null,
   "cardImage": "images/cover.png",
   "cardImageFit": "cover",
   "AUTO": true,
   "autoBrackets": true,
   "scheduleMode": "standard",
-  "versionStart": "2026-09-09",
+  "versionStart": "2026-10-21",
   "versionDays": 42,
   "autoRule": {
     "durationDays": 21,
@@ -33,8 +33,8 @@
       "phase": "upper",
       "poolType": "character",
       "id": "upper001",
-      "name": "上半角色1",
-      "image": "images/upper001.png",
+      "name": "菲欧妮",
+      "image": "images/菲欧妮.png",
       "visible": 1,
       "start": "YYYY-MM-DDTHH:mm:ss+08:00",
       "end": "YYYY-MM-DDTHH:mm:ss+08:00"
@@ -44,8 +44,8 @@
       "phase": "upper",
       "poolType": "wengine",
       "follow": "upper001",
-      "name": "上半武器1",
-      "image": "images/upper101.png",
+      "name": "涅槃初翎",
+      "image": "images/涅槃初翎.png",
       "visible": 1
     },
     {
@@ -53,8 +53,8 @@
       "phase": "upper",
       "poolType": "character",
       "id": "upper002",
-      "name": "上半角色2",
-      "image": "images/upper002.png",
+      "name": "维琳娜",
+      "image": "images/维琳娜.png",
       "visible": 1,
       "start": "",
       "end": ""
@@ -64,8 +64,8 @@
       "phase": "upper",
       "poolType": "wengine",
       "follow": "upper002",
-      "name": "上半武器2",
-      "image": "images/upper102.png",
+      "name": "琳琅鎏心",
+      "image": "images/琳琅鎏心.png",
       "visible": 1
     },
     {
@@ -93,8 +93,8 @@
       "phase": "lower",
       "poolType": "character",
       "id": "lower002",
-      "name": "「普罗米娅（异常·冰）」",
-      "image": "images/普罗米娅.png",
+      "name": "诺姆",
+      "image": "images/诺姆.png",
       "visible": 1,
       "start": "",
       "end": ""
@@ -104,14 +104,13 @@
       "phase": "lower",
       "poolType": "wengine",
       "follow": "lower002",
-      "name": "「朔月裁霜（异常）」",
-      "image": "images/朔月裁霜.png",
+      "name": "首席跟班",
+      "image": "images/首席跟班.png",
       "visible": 1
     }
   ],
   "_notes": [
-    "永久卡池使用 tag: permanent，并可以省略 start/end。",
-    "未开放的卡池只保留在 JSON 中，不会出现在页面上。"
+    "act-upload.mihoyo.com/nap-obc-indep"
   ],
   "links": []
 }
