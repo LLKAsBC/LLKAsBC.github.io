@@ -1,0 +1,10 @@
+{
+  "_example": {
+    "slug": "first-devlog",
+    "title": "开发日志示例标题",
+    "date": "2026-12-24",
+    "summary": "一句话摘要，显示在博客列表里。正文写在 content/posts/first-devlog.md。",
+    "tags": ["Devlog", "随笔"]
+  },
+  "posts": []
+}

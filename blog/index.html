@@ -3,38 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LLKAsBC 的博客文章列表。">
+  <meta name="description" content="LLKAsBC 的开发日志与技术博客。">
   <title>博客 · LLKAsBC</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body data-root="../">
   <a class="skip-link" href="#main">跳到正文</a>
+
   <header class="site-header">
-    <a class="site-mark" href="../">LLKAsBC<span>.</span></a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="../games/">游戏</a>
-      <a href="./">博客</a>
-      <a href="../projects/">项目</a>
-    </nav>
+    <div class="header-inner">
+      <a class="site-mark" href="../" aria-label="LLKAsBC 首页">LLKAsBC<span class="site-mark-dot">.</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../">首页</a>
+        <a href="../works/">作品</a>
+        <a href="./" aria-current="page">博客</a>
+        <a href="../privacy/">隐私政策</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="page-shell" id="main">
-    <div class="page-head">
+  <main class="shell" id="main">
+    <header class="page-head">
       <div>
-        <p class="kicker">NOTES / ALL POSTS</p>
-        <h1>博客</h1>
+        <p class="kicker">BLOG / DEVLOG</p>
+        <h1>博客与开发日志</h1>
       </div>
-      <p>开发记录、二游观察和一些不成熟的折腾笔记。文章按日期倒序排列。</p>
-    </div>
-    <div class="post-list" id="blog-list" aria-live="polite">
-      <p class="loading">正在读取文章…</p>
-    </div>
+      <p class="page-desc">使用原生 Markdown 编写，按发布日期倒序排列，支持按标签快速筛选。</p>
+    </header>
+
+    <div class="filter-bar" id="blog-filters" aria-label="按标签筛选文章"></div>
+
+    <section class="post-list" id="blog-list" aria-live="polite">
+      <div class="empty-panel">
+        <p class="empty-panel-title">正在读取文章列表…</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p>© <span data-year>2026</span> LLKAsBC</p>
-    <p><a href="../">回到首页</a></p>
+    <div class="footer-inner">
+      <p style="margin: 0;">© <span data-year>2026</span> LLKAsBC</p>
+      <div class="footer-links">
+        <a href="../">首页</a>
+        <a href="../works/">作品</a>
+        <a href="../privacy/">隐私政策</a>
+      </div>
+    </div>
   </footer>
+
   <script src="../assets/site.js" defer></script>
 </body>
 </html>

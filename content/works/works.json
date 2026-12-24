@@ -1,0 +1,14 @@
+{
+  "_example": {
+    "code": "GAME / 001",
+    "name": "PowerTower",
+    "status": "开发中",
+    "summary": "一句话介绍游戏玩法或项目定位。",
+    "cover": "content/works/powertower-cover.png",
+    "tags": ["Godot", "Indie"],
+    "url": "",
+    "repo": "",
+    "privacy": "privacy/powertower.html"
+  },
+  "works": []
+}
