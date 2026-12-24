@@ -22,8 +22,7 @@ https://llkasbc.github.io/
 │   ├── index.html              # 博客文章列表页
 │   └── post.html               # Markdown 文章阅读页（?slug=xxx）
 ├── privacy/
-│   ├── index.html              # 隐私政策索引页
-│   └── powertower.html         # PowerTower 隐私政策页
+│   └── powertower.html         # 隐藏直链页（仅输入完整 URL 访问，不展示在导航中）
 ├── content/
 │   ├── works/works.json        # 作品数据配置
 │   └── posts/index.json        # 博客索引（Markdown 正文放同目录 .md）
@@ -34,4 +33,4 @@ https://llkasbc.github.io/
 
 - **新增作品**：在 `content/works/works.json` 的 `works` 数组中添加条目（参考同文件 `_example`）。
 - **新增博客**：在 `content/posts/` 下新建 `<slug>.md`，并在 `content/posts/index.json` 的 `posts` 数组登记。
-- **新增隐私政策**：在 `privacy/` 下新建 `<game>.html` 并在 `privacy/index.html` 中添加链接。
+- **隐藏隐私政策直链**：如需在海外渠道复用，可在 `privacy/` 下新增 `<game>.html`（仅通过完整网址访问）。
