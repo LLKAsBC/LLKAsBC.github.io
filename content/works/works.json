@@ -1,14 +1,118 @@
 {
   "_example": {
-    "code": "GAME / 001",
-    "name": "PowerTower",
-    "status": "开发中",
-    "summary": "一句话介绍游戏玩法或项目定位。",
-    "cover": "content/works/powertower-cover.png",
-    "tags": ["Godot", "Indie"],
-    "url": "",
-    "repo": "",
-    "privacy": "privacy/powertower.html"
+    "id": "project-slug",
+    "code": "APP / 001",
+    "name": "项目名称",
+    "category": "软件",
+    "status": "维护中",
+    "active": true,
+    "featured": true,
+    "updated": "2026-12-25",
+    "summary": "一句话介绍项目定位与核心亮点。",
+    "highlights": ["亮点一", "亮点二"],
+    "cover": "",
+    "tags": ["Rust", "Tauri 2"],
+    "url": "https://github.com/LLKAsBC/example/releases",
+    "urlLabel": "下载 Releases",
+    "repo": "https://github.com/LLKAsBC/example"
   },
-  "works": []
+  "works": [
+    {
+      "id": "aihub",
+      "code": "APP / 001",
+      "name": "AIHub",
+      "category": "软件",
+      "status": "维护中",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-24",
+      "summary": "轻量原生桌面本地 AI 总控台，把本地对话（LLM）、生图（ComfyUI / SD / InvokeAI）与配音（TTS）收进同一工作站。",
+      "highlights": [
+        "5 档硬件自适应配参，针对 8GB 小显存防 OOM",
+        "支持互斥/并发显存调度与实时 GPU/内存侧边监控"
+      ],
+      "cover": "",
+      "tags": ["Python", "PySide6", "FastAPI", "Local AI"],
+      "url": "https://github.com/LLKAsBC/AIHub/releases",
+      "urlLabel": "下载 Releases",
+      "repo": "https://github.com/LLKAsBC/AIHub"
+    },
+    {
+      "id": "lite2fa",
+      "code": "APP / 002",
+      "name": "Lite2FA",
+      "category": "软件",
+      "status": "维护中",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-24",
+      "summary": "完全离线的三端 TOTP 2FA 验证器，覆盖 Linux AppImage、Windows 便携版与 Android APK。",
+      "highlights": [
+        "桌面端支持全局 Ctrl+V 粘贴截图直接识别二维码",
+        "支持 Argon2id + AES-256-GCM 主密码与 .l2fa 加密迁移"
+      ],
+      "cover": "",
+      "tags": ["Tauri v2", "Rust", "TypeScript", "Linux / Win / Android"],
+      "url": "https://github.com/LLKAsBC/Lite2FA/releases",
+      "urlLabel": "下载 Releases",
+      "repo": "https://github.com/LLKAsBC/Lite2FA"
+    },
+    {
+      "id": "powertower",
+      "code": "GAME / 001",
+      "name": "PowerTower · 战力高塔",
+      "category": "游戏",
+      "status": "可试玩",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-24",
+      "summary": "把短视频里的“爬塔比大小假广告”做成公平可解的真策略解谜小游戏，内置中/英/日三语与求解器保底。",
+      "highlights": [
+        "严格大于（>）数值爬塔规则，含迷雾、铁链与成长魔兽机制",
+        "已基本完成核心玩法与每日高塔，持续打磨商业化发行版本"
+      ],
+      "cover": "",
+      "tags": ["Godot 4", "2D 解谜", "中/英/日三语"],
+      "url": "https://llkasbc.itch.io/powertower",
+      "urlLabel": "在线试玩 (itch.io)",
+      "repo": ""
+    },
+    {
+      "id": "fluxconv",
+      "code": "APP / 003",
+      "name": "FluxConv",
+      "category": "软件",
+      "status": "维护中",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-19",
+      "summary": "轻量跨平台离线全能格式转换工具，内置完整 FFmpeg 与 Pdfium，支持音视频、图片、PDF 与文本批量转换。",
+      "highlights": [
+        "Linux / Windows / Android 三端直装，开箱即用免配环境",
+        "可视化参数调校，针对 Linux 达芬奇（DaVinci Resolve）专项优化"
+      ],
+      "cover": "",
+      "tags": ["Tauri 2", "Rust", "FFmpeg", "Pdfium"],
+      "url": "https://github.com/LLKAsBC/FluxConv/releases",
+      "urlLabel": "下载 Releases",
+      "repo": "https://github.com/LLKAsBC/FluxConv"
+    },
+    {
+      "id": "take-your-space",
+      "code": "EXP / 001",
+      "name": "take-your-space",
+      "category": "实验",
+      "status": "实验",
+      "active": false,
+      "featured": false,
+      "updated": "2026-12-16",
+      "summary": "Blender 5.0+ 角色动画接触挤压防穿模插件的早期尝试，目前仅作为公开实验仓库保留。",
+      "highlights": [],
+      "cover": "",
+      "tags": ["Python", "Blender", "实验存档"],
+      "url": "",
+      "urlLabel": "",
+      "repo": "https://github.com/LLKAsBC/take-your-space"
+    }
+  ]
 }

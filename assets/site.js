@@ -23,8 +23,14 @@
 
   const formatDate = (value = "") => {
     const match = String(value).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-    if (!match) return value || "待定";
+    if (!match) return value || "";
     return `${match[1]}.${match[2].padStart(2, "0")}.${match[3].padStart(2, "0")}`;
+  };
+
+  const formatShortDate = (value = "") => {
+    const match = String(value).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (!match) return value || "";
+    return `${match[2].padStart(2, "0")}.${match[3].padStart(2, "0")}`;
   };
 
   const padCount = (n) => String(Number(n) || 0).padStart(2, "0");
@@ -45,6 +51,20 @@
     .map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`)
     .join("");
 
+  const sortWorks = (works = []) => [...works].sort((a, b) => {
+    const aActive = a.active !== false ? 1 : 0;
+    const bActive = b.active !== false ? 1 : 0;
+    if (bActive !== aActive) return bActive - aActive;
+    return String(b.updated || "").localeCompare(String(a.updated || ""));
+  });
+
+  const sortPosts = (posts = []) => [...posts].sort((a, b) => {
+    const aPin = a.pinned === true ? 1 : 0;
+    const bPin = b.pinned === true ? 1 : 0;
+    if (bPin !== aPin) return bPin - aPin;
+    return String(b.date || "").localeCompare(String(a.date || ""));
+  });
+
   const postUrl = (post) => {
     if (post.url) return resolvePath(post.url);
     if (post.slug) return `${root}blog/post.html?slug=${encodeURIComponent(post.slug)}`;
@@ -54,15 +74,13 @@
   const bindImageFallbacks = (container) => {
     container.querySelectorAll("img[data-fallback-label]").forEach((img) => {
       img.addEventListener("error", () => {
-        const box = document.createElement("div");
-        box.className = "cover-placeholder";
-        box.innerHTML = `<span>${escapeHTML(img.dataset.fallbackLabel || "COVER")}</span>`;
-        img.replaceWith(box);
+        const cover = img.closest(".work-cover");
+        if (cover) cover.remove();
       }, { once: true });
     });
   };
 
-  // Homepage Bento Data
+  // Homepage Bento Data (2x2 Featured Works + Pinned/Recent Posts)
   const initHome = async () => {
     const homeWorks = document.getElementById("home-works");
     const homePosts = document.getElementById("home-posts");
@@ -77,15 +95,18 @@
         loadJSON("content/posts/index.json"),
       ]);
 
-      const works = Array.isArray(worksData.works) ? worksData.works : [];
-      const posts = [...(Array.isArray(postsData.posts) ? postsData.posts : [])]
-        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const allWorks = sortWorks(Array.isArray(worksData.works) ? worksData.works : []);
+      const activeWorks = allWorks.filter((item) => item.active !== false);
+      const featured = allWorks.filter((item) => item.featured === true).slice(0, 4);
+      const showcaseWorks = featured.length ? featured : activeWorks.slice(0, 4);
 
-      if (statWorks) statWorks.textContent = padCount(works.length);
+      const posts = sortPosts(Array.isArray(postsData.posts) ? postsData.posts : []);
+
+      if (statWorks) statWorks.textContent = padCount(activeWorks.length || allWorks.length);
       if (statPosts) statPosts.textContent = padCount(posts.length);
 
       if (homeWorks) {
-        if (!works.length) {
+        if (!showcaseWorks.length) {
           homeWorks.innerHTML = `
             <div class="empty-panel">
               <p class="empty-panel-title">作品区已就绪</p>
@@ -93,16 +114,27 @@
             </div>
           `;
         } else {
-          homeWorks.innerHTML = `<div class="home-work-list">${works.slice(0, 2).map((item) => `
-            <a class="home-work-item" href="${escapeHTML(item.url ? resolvePath(item.url) : `${root}works/`)}" ${item.url && /^https?:/i.test(item.url) ? 'target="_blank" rel="noopener noreferrer"' : ""}>
-              <div>
-                <span class="status-pill" data-status="${escapeHTML(item.status || "开发中")}">${escapeHTML(item.status || "开发中")}</span>
-                <h3>${escapeHTML(item.name || "未命名作品")}</h3>
-                <p>${escapeHTML(item.summary || "")}</p>
-              </div>
-              <div class="tag-row">${renderTags((item.tags || []).slice(0, 3))}</div>
-            </a>
-          `).join("")}</div>`;
+          homeWorks.innerHTML = `<div class="home-work-list">${showcaseWorks.map((item) => {
+            const href = item.url
+              ? resolvePath(item.url)
+              : item.repo
+                ? resolvePath(item.repo)
+                : `${root}works/`;
+            const isExternal = /^https?:/i.test(href);
+            return `
+              <a class="home-work-item" href="${escapeHTML(href)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+                <div>
+                  <div class="home-work-item-top">
+                    <span class="status-pill" data-status="${escapeHTML(item.status || "维护中")}">${escapeHTML(item.status || "维护中")}</span>
+                    ${item.updated ? `<span class="home-work-date">${escapeHTML(formatShortDate(item.updated))}</span>` : ""}
+                  </div>
+                  <h3>${escapeHTML(item.name || "未命名作品")}</h3>
+                  <p>${escapeHTML(item.summary || "")}</p>
+                </div>
+                <div class="tag-row">${renderTags((item.tags || []).slice(0, 2))}</div>
+              </a>
+            `;
+          }).join("")}</div>`;
         }
       }
 
@@ -110,15 +142,15 @@
         if (!posts.length) {
           homePosts.innerHTML = `
             <div class="empty-panel">
-              <p class="empty-panel-title">暂无日志</p>
+              <p class="empty-panel-title">暂无笔记</p>
               <p class="empty-panel-desc">将 Markdown 文件放入 <code>content/posts/</code> 并在 <code>index.json</code> 登记即可发布。</p>
             </div>
           `;
         } else {
-          homePosts.innerHTML = `<div class="home-post-list">${posts.slice(0, 4).map((post) => `
+          homePosts.innerHTML = `<div class="home-post-list">${posts.slice(0, 5).map((post) => `
             <a class="home-post-item" href="${escapeHTML(postUrl(post))}">
-              <strong>${escapeHTML(post.title || "未命名文章")}</strong>
-              <time datetime="${escapeHTML(post.date || "")}">${formatDate(post.date)}</time>
+              <strong>${post.pinned ? '<span class="pin-badge">置顶</span>' : ""}${escapeHTML(post.title || "未命名文章")}</strong>
+              <time datetime="${escapeHTML(post.date || "")}">${formatShortDate(post.date)}</time>
             </a>
           `).join("")}</div>`;
         }
@@ -128,7 +160,21 @@
     }
   };
 
-  // Works Page
+  // Compute Bento span classes dynamically so rows always balance cleanly
+  const computeBentoSpan = (item, activeIdx, activeTotal) => {
+    if (item.active === false) return "work-span-12 work-card-compact";
+    if (activeTotal === 1) return "work-span-12 work-card-primary";
+    if (activeTotal === 2) return activeIdx === 0 ? "work-span-7 work-card-primary" : "work-span-5";
+    if (activeTotal === 3) return activeIdx === 0 ? "work-span-12 work-card-primary" : "work-span-6";
+    // 4+ active works: rhythmic 7+5 / 5+7 bento pattern
+    const pos = activeIdx % 4;
+    if (pos === 0) return activeIdx === 0 ? "work-span-7 work-card-primary" : "work-span-7";
+    if (pos === 1) return "work-span-5";
+    if (pos === 2) return "work-span-5";
+    return "work-span-7";
+  };
+
+  // Works Page (Bento Grid, Active First + Recent Update Desc, Category Filter)
   const initWorks = async () => {
     const grid = document.getElementById("works-grid");
     const filterBar = document.getElementById("works-filters");
@@ -136,49 +182,65 @@
 
     try {
       const data = await loadJSON("content/works/works.json");
-      const works = Array.isArray(data.works) ? data.works : [];
-      let activeStatus = "全部";
+      const works = sortWorks(Array.isArray(data.works) ? data.works : []);
+      let activeCategory = "全部";
 
       const render = () => {
-        const filtered = activeStatus === "全部"
+        const filtered = activeCategory === "全部"
           ? works
-          : works.filter((item) => (item.status || "开发中") === activeStatus);
+          : works.filter((item) => (item.category || "软件") === activeCategory);
 
         if (!filtered.length) {
           grid.innerHTML = `
-            <div class="empty-panel" style="grid-column: 1 / -1;">
-              <p class="empty-panel-title">${works.length ? "当前筛选下暂无作品" : "作品集筹备中"}</p>
-              <p class="empty-panel-desc">后续在 <code>content/works/works.json</code> 添加游戏或项目条目，此处将以暗黑卡片网格展示封面、状态与入口链接。</p>
+            <div class="empty-panel work-span-12">
+              <p class="empty-panel-title">${works.length ? "当前分类下暂无作品" : "作品集筹备中"}</p>
+              <p class="empty-panel-desc">可在 <code>content/works/works.json</code> 添加公开作品条目。</p>
             </div>
           `;
           return;
         }
 
+        const activeTotal = filtered.filter((item) => item.active !== false).length;
+        let activeCursor = 0;
+
         grid.innerHTML = filtered.map((item, idx) => {
-          const cover = item.cover
-            ? `<img src="${escapeHTML(resolvePath(item.cover))}" alt="${escapeHTML(item.name || "作品封面")}" loading="lazy" decoding="async" data-fallback-label="${escapeHTML(item.code || "COVER")}">`
-            : `<div class="cover-placeholder"><span>${escapeHTML(item.code || `WORK / ${padCount(idx + 1)}`)}</span></div>`;
+          const isCompact = item.active === false;
+          const spanClass = computeBentoSpan(item, isCompact ? -1 : activeCursor, activeTotal);
+          if (!isCompact) activeCursor += 1;
+
+          const coverMarkup = item.cover
+            ? `<div class="work-cover"><img src="${escapeHTML(resolvePath(item.cover))}" alt="${escapeHTML(item.name || "作品封面")}" loading="lazy" decoding="async" data-fallback-label="${escapeHTML(item.code || "COVER")}"></div>`
+            : "";
+
+          const highlights = Array.isArray(item.highlights) && item.highlights.length && !isCompact
+            ? `<ul class="work-highlights">${item.highlights.map((h) => `<li>${escapeHTML(h)}</li>`).join("")}</ul>`
+            : "";
+
           const playHref = item.url ? resolvePath(item.url) : "";
           const repoHref = item.repo ? resolvePath(item.repo) : "";
           const privacyHref = item.privacy ? resolvePath(item.privacy) : "";
 
           return `
-            <article class="work-card">
-              <div class="work-cover">${cover}</div>
+            <article class="work-card ${spanClass}">
+              ${coverMarkup}
               <div class="work-body">
                 <div>
                   <div class="work-top">
                     <span class="work-code">${escapeHTML(item.code || `WORK / ${padCount(idx + 1)}`)}</span>
-                    <span class="status-pill" data-status="${escapeHTML(item.status || "开发中")}">${escapeHTML(item.status || "开发中")}</span>
+                    <div class="work-meta-right">
+                      ${item.updated ? `<span class="work-updated">更新 ${escapeHTML(formatDate(item.updated))}</span>` : ""}
+                      <span class="status-pill" data-status="${escapeHTML(item.status || "维护中")}">${escapeHTML(item.status || "维护中")}</span>
+                    </div>
                   </div>
                   <h2>${escapeHTML(item.name || "未命名作品")}</h2>
                   <p class="work-summary">${escapeHTML(item.summary || "")}</p>
+                  ${highlights}
                 </div>
                 <div class="work-foot">
-                  <div class="tag-row">${renderTags(item.tags)}</div>
+                  ${!isCompact ? `<div class="tag-row">${renderTags(item.tags)}</div>` : ""}
                   <div class="work-actions">
-                    ${playHref ? `<a class="button button-primary button-sm" href="${escapeHTML(playHref)}" target="_blank" rel="noopener noreferrer">查看 / 试玩</a>` : ""}
-                    ${repoHref ? `<a class="button button-sm" href="${escapeHTML(repoHref)}" target="_blank" rel="noopener noreferrer">源码</a>` : ""}
+                    ${playHref ? `<a class="button button-primary button-sm" href="${escapeHTML(playHref)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.urlLabel || "查看 / 下载")}</a>` : ""}
+                    ${repoHref ? `<a class="button button-sm" href="${escapeHTML(repoHref)}" target="_blank" rel="noopener noreferrer">GitHub 源码</a>` : ""}
                     ${privacyHref ? `<a class="button button-sm" href="${escapeHTML(privacyHref)}">隐私政策</a>` : ""}
                   </div>
                 </div>
@@ -191,16 +253,16 @@
       };
 
       if (filterBar && works.length) {
-        const statuses = ["全部", ...new Set(works.map((item) => item.status || "开发中"))];
-        filterBar.innerHTML = statuses.map((status) => (
-          `<button class="filter-chip" type="button" data-status="${escapeHTML(status)}" aria-pressed="${status === activeStatus}">${escapeHTML(status)}</button>`
+        const categories = ["全部", ...new Set(works.map((item) => item.category || "软件"))];
+        filterBar.innerHTML = categories.map((cat) => (
+          `<button class="filter-chip" type="button" data-category="${escapeHTML(cat)}" aria-pressed="${cat === activeCategory}">${escapeHTML(cat)}</button>`
         )).join("");
         filterBar.addEventListener("click", (event) => {
-          const btn = event.target.closest("button[data-status]");
+          const btn = event.target.closest("button[data-category]");
           if (!btn) return;
-          activeStatus = btn.dataset.status;
+          activeCategory = btn.dataset.category;
           filterBar.querySelectorAll("button").forEach((node) => {
-            node.setAttribute("aria-pressed", String(node.dataset.status === activeStatus));
+            node.setAttribute("aria-pressed", String(node.dataset.category === activeCategory));
           });
           render();
         });
@@ -209,11 +271,11 @@
       render();
     } catch (error) {
       console.error(error);
-      grid.innerHTML = `<div class="empty-panel" style="grid-column: 1 / -1;"><p class="empty-panel-title">作品数据读取失败</p><p class="empty-panel-desc">请通过本地服务或线上环境打开，并检查 <code>content/works/works.json</code>。</p></div>`;
+      grid.innerHTML = `<div class="empty-panel work-span-12"><p class="empty-panel-title">作品数据读取失败</p><p class="empty-panel-desc">请通过本地服务或线上环境打开，并检查 <code>content/works/works.json</code>。</p></div>`;
     }
   };
 
-  // Blog List Page
+  // Blog List Page (Pinned First + Date Desc)
   const initBlogList = async () => {
     const list = document.getElementById("blog-list");
     const filterBar = document.getElementById("blog-filters");
@@ -221,8 +283,7 @@
 
     try {
       const data = await loadJSON("content/posts/index.json");
-      const posts = [...(Array.isArray(data.posts) ? data.posts : [])]
-        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const posts = sortPosts(Array.isArray(data.posts) ? data.posts : []);
       let activeTag = "全部";
 
       const render = () => {
@@ -244,7 +305,7 @@
           <a class="post-row" href="${escapeHTML(postUrl(post))}">
             <time class="post-date" datetime="${escapeHTML(post.date || "")}">${formatDate(post.date)}</time>
             <span>
-              <span class="post-title">${escapeHTML(post.title || "未命名文章")}</span>
+              <span class="post-title">${post.pinned ? '<span class="pin-badge">置顶</span>' : ""}${escapeHTML(post.title || "未命名文章")}</span>
               ${post.summary ? `<span class="post-summary">${escapeHTML(post.summary)}</span>` : ""}
             </span>
             <span class="tag-row">${renderTags(post.tags)}</span>
@@ -304,6 +365,7 @@
 
       if (metaNode) {
         const parts = [];
+        if (meta.pinned) parts.push('<span class="pin-badge" style="margin-right:0;">置顶</span>');
         if (meta.date) parts.push(`<time datetime="${escapeHTML(meta.date)}">${formatDate(meta.date)}</time>`);
         if (Array.isArray(meta.tags) && meta.tags.length) {
           parts.push(`<span class="tag-row">${renderTags(meta.tags)}</span>`);

@@ -1,10 +1,20 @@
 {
   "_example": {
-    "slug": "first-devlog",
-    "title": "开发日志示例标题",
-    "date": "2026-12-24",
-    "summary": "一句话摘要，显示在博客列表里。正文写在 content/posts/first-devlog.md。",
-    "tags": ["Devlog", "随笔"]
+    "slug": "fluxconv-devlog-01",
+    "title": "开发笔记标题",
+    "date": "2026-12-25",
+    "pinned": false,
+    "summary": "一句话摘要，正文写在 content/posts/fluxconv-devlog-01.md。",
+    "tags": ["FluxConv", "开发笔记"]
   },
-  "posts": []
+  "posts": [
+    {
+      "slug": "index-guide",
+      "title": "站点与开发笔记索引",
+      "date": "2026-12-25",
+      "pinned": true,
+      "summary": "当前持续维护的软件与游戏项目导航，以及接下来的开发笔记更新计划。",
+      "tags": ["索引", "公告"]
+    }
+  ]
 }
