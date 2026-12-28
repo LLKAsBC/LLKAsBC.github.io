@@ -51,10 +51,15 @@
     .map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`)
     .join("");
 
+  const statusPriority = (item) => {
+    if (item.active === false) return 0;
+    if (item.status === "稳定封版") return 1;
+    return 2;
+  };
+
   const sortWorks = (works = []) => [...works].sort((a, b) => {
-    const aActive = a.active !== false ? 1 : 0;
-    const bActive = b.active !== false ? 1 : 0;
-    if (bActive !== aActive) return bActive - aActive;
+    const rankDiff = statusPriority(b) - statusPriority(a);
+    if (rankDiff !== 0) return rankDiff;
     return String(b.updated || "").localeCompare(String(a.updated || ""));
   });
 

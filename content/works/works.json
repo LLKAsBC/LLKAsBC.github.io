@@ -4,10 +4,10 @@
     "code": "APP / 001",
     "name": "项目名称",
     "category": "软件",
-    "status": "维护中",
+    "status": "持续更新",
     "active": true,
     "featured": true,
-    "updated": "2026-12-25",
+    "updated": "2026-12-28",
     "summary": "一句话介绍项目定位与核心亮点。",
     "highlights": ["亮点一", "亮点二"],
     "cover": "",
@@ -22,7 +22,7 @@
       "code": "APP / 001",
       "name": "AIHub",
       "category": "软件",
-      "status": "维护中",
+      "status": "持续更新",
       "active": true,
       "featured": true,
       "updated": "2026-12-24",
@@ -36,26 +36,6 @@
       "url": "https://github.com/LLKAsBC/AIHub/releases",
       "urlLabel": "下载 Releases",
       "repo": "https://github.com/LLKAsBC/AIHub"
-    },
-    {
-      "id": "lite2fa",
-      "code": "APP / 002",
-      "name": "Lite2FA",
-      "category": "软件",
-      "status": "维护中",
-      "active": true,
-      "featured": true,
-      "updated": "2026-12-24",
-      "summary": "完全离线的三端 TOTP 2FA 验证器，覆盖 Linux AppImage、Windows 便携版与 Android APK。",
-      "highlights": [
-        "桌面端支持全局 Ctrl+V 粘贴截图直接识别二维码",
-        "支持 Argon2id + AES-256-GCM 主密码与 .l2fa 加密迁移"
-      ],
-      "cover": "",
-      "tags": ["Tauri v2", "Rust", "TypeScript", "Linux / Win / Android"],
-      "url": "https://github.com/LLKAsBC/Lite2FA/releases",
-      "urlLabel": "下载 Releases",
-      "repo": "https://github.com/LLKAsBC/Lite2FA"
     },
     {
       "id": "powertower",
@@ -78,18 +58,38 @@
       "repo": ""
     },
     {
+      "id": "lite2fa",
+      "code": "APP / 002",
+      "name": "Lite2FA",
+      "category": "软件",
+      "status": "稳定封版",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-24",
+      "summary": "完全离线的三端 TOTP 2FA 验证器，覆盖 Linux AppImage、Windows 便携版与 Android APK。功能已完备封版，进入稳定维护态。",
+      "highlights": [
+        "桌面端支持全局 Ctrl+V 粘贴截图直接识别二维码，支持加密迁移",
+        "v1.1.0 稳定封版，不再新增功能，仅保留必要问题修复"
+      ],
+      "cover": "",
+      "tags": ["Tauri v2", "Rust", "TypeScript", "Linux / Win / Android"],
+      "url": "https://github.com/LLKAsBC/Lite2FA/releases",
+      "urlLabel": "下载 Releases",
+      "repo": "https://github.com/LLKAsBC/Lite2FA"
+    },
+    {
       "id": "fluxconv",
       "code": "APP / 003",
       "name": "FluxConv",
       "category": "软件",
-      "status": "维护中",
+      "status": "稳定封版",
       "active": true,
       "featured": true,
       "updated": "2026-12-19",
-      "summary": "轻量跨平台离线全能格式转换工具，内置完整 FFmpeg 与 Pdfium，支持音视频、图片、PDF 与文本批量转换。",
+      "summary": "轻量跨平台离线全能格式转换工具，内置完整 FFmpeg 与 Pdfium。功能已完备封版，进入稳定维护态。",
       "highlights": [
-        "Linux / Windows / Android 三端直装，开箱即用免配环境",
-        "可视化参数调校，针对 Linux 达芬奇（DaVinci Resolve）专项优化"
+        "Linux / Windows / Android 三端直装，针对 Linux 达芬奇专项优化",
+        "v1.1.0 稳定封版，不再迭代新特性，仅保留必要维护"
       ],
       "cover": "",
       "tags": ["Tauri 2", "Rust", "FFmpeg", "Pdfium"],

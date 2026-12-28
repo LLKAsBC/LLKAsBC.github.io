@@ -295,6 +295,7 @@ main {
   box-shadow: 0 0 8px rgba(119, 153, 119, 0.85);
 }
 
+.status-pill[data-status="持续更新"],
 .status-pill[data-status="维护中"],
 .status-pill[data-status="已发布"],
 .status-pill[data-status="已上线"] {
@@ -308,6 +309,12 @@ main {
   background: var(--accent-soft);
   color: #93c5fd;
   border-color: var(--accent-border);
+}
+
+.status-pill[data-status="稳定封版"] {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.34);
 }
 
 .status-pill[data-status="实验"] {
