@@ -171,7 +171,9 @@
     if (activeTotal === 1) return "work-span-12 work-card-primary";
     if (activeTotal === 2) return activeIdx === 0 ? "work-span-7 work-card-primary" : "work-span-5";
     if (activeTotal === 3) return activeIdx === 0 ? "work-span-12 work-card-primary" : "work-span-6";
-    // 4+ active works: rhythmic 7+5 / 5+7 bento pattern
+    if (activeTotal % 2 === 1 && activeIdx >= activeTotal - 3) {
+      return "work-span-4";
+    }
     const pos = activeIdx % 4;
     if (pos === 0) return activeIdx === 0 ? "work-span-7 work-card-primary" : "work-span-7";
     if (pos === 1) return "work-span-5";

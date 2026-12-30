@@ -6,6 +6,7 @@
 
 | 项目 | 类型 | 状态 | 说明 | 入口 |
 | --- | --- | --- | --- | --- |
+| **ButterRunner** | Linux 软件 | 持续更新 | 零配置视觉小说与同人 RPG 启动器，含防乱码解压、MTool 伴随启动与 Wayland AI 屏幕翻译 | [GitHub](https://github.com/LLKAsBC/ButterRunner) · [Releases](https://github.com/LLKAsBC/ButterRunner/releases) |
 | **AIHub** | 桌面软件 | 持续更新 | 轻量原生本地 AI 总控台（LLM / 生图 / TTS 显存调度） | [GitHub](https://github.com/LLKAsBC/AIHub) · [Releases](https://github.com/LLKAsBC/AIHub/releases) |
 | **PowerTower · 战力高塔** | 独立游戏 | 可试玩 | Godot 4 策略数值爬塔解谜小游戏（中/英/日三语，准备商用发行） | [itch.io 在线试玩](https://llkasbc.itch.io/powertower) |
 | **Lite2FA** | 跨端软件 | 稳定封版 | Linux / Windows / Android 三端完全离线 TOTP 2FA 验证器（仅做必要维护） | [GitHub](https://github.com/LLKAsBC/Lite2FA) · [Releases](https://github.com/LLKAsBC/Lite2FA/releases) |

@@ -7,7 +7,7 @@
     "status": "持续更新",
     "active": true,
     "featured": true,
-    "updated": "2026-12-28",
+    "updated": "2026-12-30",
     "summary": "一句话介绍项目定位与核心亮点。",
     "highlights": ["亮点一", "亮点二"],
     "cover": "",
@@ -18,6 +18,46 @@
   },
   "works": [
     {
+      "id": "butterrunner",
+      "code": "APP / 004",
+      "name": "ButterRunner",
+      "category": "软件",
+      "status": "持续更新",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-30",
+      "summary": "面向 Linux 桌面与掌机（Steam Deck / Bazzite 等）的零配置视觉小说、Galgame 与同人 RPG 启动器。",
+      "highlights": [
+        "防乱码解压、引擎自动识别、MTool 伴随启动与零配置运行时管家",
+        "内置 Wayland 原生 AI 屏幕翻译器（云端 / 本地 GGUF / 纯 CPU ONNX）与存档备份"
+      ],
+      "cover": "",
+      "tags": ["Tauri 2", "Rust", "Linux / Steam Deck", "AGPL-3.0"],
+      "url": "https://github.com/LLKAsBC/ButterRunner/releases",
+      "urlLabel": "下载 Releases",
+      "repo": "https://github.com/LLKAsBC/ButterRunner"
+    },
+    {
+      "id": "powertower",
+      "code": "GAME / 001",
+      "name": "PowerTower · 战力高塔",
+      "category": "游戏",
+      "status": "可试玩",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-28",
+      "summary": "把短视频里的“爬塔比大小假广告”做成公平可解的真策略解谜小游戏，内置中/英/日三语与求解器保底。",
+      "highlights": [
+        "严格大于（>）数值爬塔规则，含迷雾、铁链与成长魔兽机制",
+        "已基本完成核心玩法与每日高塔，持续打磨商业化发行版本"
+      ],
+      "cover": "",
+      "tags": ["Godot 4", "2D 解谜", "中/英/日三语"],
+      "url": "https://llkasbc.itch.io/powertower",
+      "urlLabel": "在线试玩 (itch.io)",
+      "repo": ""
+    },
+    {
       "id": "aihub",
       "code": "APP / 001",
       "name": "AIHub",
@@ -25,7 +65,7 @@
       "status": "持续更新",
       "active": true,
       "featured": true,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "summary": "轻量原生桌面本地 AI 总控台，把本地对话（LLM）、生图（ComfyUI / SD / InvokeAI）与配音（TTS）收进同一工作站。",
       "highlights": [
         "5 档硬件自适应配参，针对 8GB 小显存防 OOM",
@@ -38,24 +78,24 @@
       "repo": "https://github.com/LLKAsBC/AIHub"
     },
     {
-      "id": "powertower",
-      "code": "GAME / 001",
-      "name": "PowerTower · 战力高塔",
-      "category": "游戏",
-      "status": "可试玩",
+      "id": "fluxconv",
+      "code": "APP / 003",
+      "name": "FluxConv",
+      "category": "软件",
+      "status": "稳定封版",
       "active": true,
       "featured": true,
-      "updated": "2026-12-24",
-      "summary": "把短视频里的“爬塔比大小假广告”做成公平可解的真策略解谜小游戏，内置中/英/日三语与求解器保底。",
+      "updated": "2026-12-28",
+      "summary": "轻量跨平台离线全能格式转换工具，内置完整 FFmpeg 与 Pdfium。功能已完备封版，进入稳定维护态。",
       "highlights": [
-        "严格大于（>）数值爬塔规则，含迷雾、铁链与成长魔兽机制",
-        "已基本完成核心玩法与每日高塔，持续打磨商业化发行版本"
+        "Linux / Windows / Android 三端直装，针对 Linux 达芬奇专项优化",
+        "v1.1.0 稳定封版，不再迭代新特性，仅保留必要维护"
       ],
       "cover": "",
-      "tags": ["Godot 4", "2D 解谜", "中/英/日三语"],
-      "url": "https://llkasbc.itch.io/powertower",
-      "urlLabel": "在线试玩 (itch.io)",
-      "repo": ""
+      "tags": ["Tauri 2", "Rust", "FFmpeg", "Pdfium"],
+      "url": "https://github.com/LLKAsBC/FluxConv/releases",
+      "urlLabel": "下载 Releases",
+      "repo": "https://github.com/LLKAsBC/FluxConv"
     },
     {
       "id": "lite2fa",
@@ -78,26 +118,6 @@
       "repo": "https://github.com/LLKAsBC/Lite2FA"
     },
     {
-      "id": "fluxconv",
-      "code": "APP / 003",
-      "name": "FluxConv",
-      "category": "软件",
-      "status": "稳定封版",
-      "active": true,
-      "featured": true,
-      "updated": "2026-12-19",
-      "summary": "轻量跨平台离线全能格式转换工具，内置完整 FFmpeg 与 Pdfium。功能已完备封版，进入稳定维护态。",
-      "highlights": [
-        "Linux / Windows / Android 三端直装，针对 Linux 达芬奇专项优化",
-        "v1.1.0 稳定封版，不再迭代新特性，仅保留必要维护"
-      ],
-      "cover": "",
-      "tags": ["Tauri 2", "Rust", "FFmpeg", "Pdfium"],
-      "url": "https://github.com/LLKAsBC/FluxConv/releases",
-      "urlLabel": "下载 Releases",
-      "repo": "https://github.com/LLKAsBC/FluxConv"
-    },
-    {
       "id": "take-your-space",
       "code": "EXP / 001",
       "name": "take-your-space",
@@ -105,7 +125,7 @@
       "status": "实验",
       "active": false,
       "featured": false,
-      "updated": "2026-12-16",
+      "updated": "2026-12-25",
       "summary": "Blender 5.0+ 角色动画接触挤压防穿模插件的早期尝试，目前仅作为公开实验仓库保留。",
       "highlights": [],
       "cover": "",
