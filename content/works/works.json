@@ -7,7 +7,7 @@
     "status": "持续更新",
     "active": true,
     "featured": true,
-    "updated": "2026-12-30",
+    "updated": "2026-12-31",
     "summary": "一句话介绍项目定位与核心亮点。",
     "highlights": ["亮点一", "亮点二"],
     "cover": "",
@@ -18,24 +18,24 @@
   },
   "works": [
     {
-      "id": "butterrunner",
-      "code": "APP / 004",
-      "name": "ButterRunner",
+      "id": "aihub",
+      "code": "APP / 001",
+      "name": "AIHub",
       "category": "软件",
       "status": "持续更新",
       "active": true,
       "featured": true,
-      "updated": "2026-12-30",
-      "summary": "面向 Linux 桌面与掌机（Steam Deck / Bazzite 等）的零配置视觉小说、Galgame 与同人 RPG 启动器。",
+      "updated": "2026-12-31",
+      "summary": "轻量原生桌面本地 AI 总控台，把本地对话（LLM）、生图（ComfyUI / SD / InvokeAI）与配音（TTS）收进同一工作站。",
       "highlights": [
-        "防乱码解压、引擎自动识别、MTool 伴随启动与零配置运行时管家",
-        "内置 Wayland 原生 AI 屏幕翻译器（云端 / 本地 GGUF / 纯 CPU ONNX）与存档备份"
+        "5 档硬件自适应配参，针对 8GB 小显存防 OOM",
+        "支持互斥/并发显存调度与实时 GPU/内存侧边监控"
       ],
       "cover": "",
-      "tags": ["Tauri 2", "Rust", "Linux / Steam Deck", "AGPL-3.0"],
-      "url": "https://github.com/LLKAsBC/ButterRunner/releases",
+      "tags": ["Python", "PySide6", "FastAPI", "Local AI"],
+      "url": "https://github.com/LLKAsBC/AIHub/releases",
       "urlLabel": "下载 Releases",
-      "repo": "https://github.com/LLKAsBC/ButterRunner"
+      "repo": "https://github.com/LLKAsBC/AIHub"
     },
     {
       "id": "powertower",
@@ -58,24 +58,44 @@
       "repo": ""
     },
     {
-      "id": "aihub",
-      "code": "APP / 001",
-      "name": "AIHub",
+      "id": "jadesheet",
+      "code": "APP / 005",
+      "name": "JadeSheet",
       "category": "软件",
-      "status": "持续更新",
+      "status": "稳定封版",
       "active": true,
       "featured": true,
-      "updated": "2026-12-25",
-      "summary": "轻量原生桌面本地 AI 总控台，把本地对话（LLM）、生图（ComfyUI / SD / InvokeAI）与配音（TTS）收进同一工作站。",
+      "updated": "2026-12-31",
+      "summary": "轻量开源的本地微软办公文档（Word / Excel / PPT / Visio 等）无损修改器与网页 PPT 编辑器，支持三端与 MCP 工具链。功能已完备封版，进入稳定维护态。",
       "highlights": [
-        "5 档硬件自适应配参，针对 8GB 小显存防 OOM",
-        "支持互斥/并发显存调度与实时 GPU/内存侧边监控"
+        "OOXML 原生增量补丁直读写，支持分步回滚、开发者 XML 联动预览与内置 MCP Server",
+        "稳定封版，不再新增功能，仅保留必要问题修复"
       ],
       "cover": "",
-      "tags": ["Python", "PySide6", "FastAPI", "Local AI"],
-      "url": "https://github.com/LLKAsBC/AIHub/releases",
+      "tags": ["Tauri 2", "Rust", "OOXML / MCP", "AGPL-3.0"],
+      "url": "https://github.com/LLKAsBC/JadeSheet/releases",
       "urlLabel": "下载 Releases",
-      "repo": "https://github.com/LLKAsBC/AIHub"
+      "repo": "https://github.com/LLKAsBC/JadeSheet"
+    },
+    {
+      "id": "butterrunner",
+      "code": "APP / 004",
+      "name": "ButterRunner",
+      "category": "软件",
+      "status": "稳定封版",
+      "active": true,
+      "featured": true,
+      "updated": "2026-12-31",
+      "summary": "面向 Linux 桌面与掌机（Steam Deck / Bazzite 等）的零配置视觉小说、Galgame 与同人 RPG 启动器。功能已完备封版，进入稳定维护态。",
+      "highlights": [
+        "防乱码解压、引擎自动识别、MTool 伴随启动、Wayland 原生 AI 屏幕翻译器与存档备份",
+        "稳定封版，不再新增功能，仅保留必要问题修复"
+      ],
+      "cover": "",
+      "tags": ["Tauri 2", "Rust", "Linux / Steam Deck", "AGPL-3.0"],
+      "url": "https://github.com/LLKAsBC/ButterRunner/releases",
+      "urlLabel": "下载 Releases",
+      "repo": "https://github.com/LLKAsBC/ButterRunner"
     },
     {
       "id": "fluxconv",
